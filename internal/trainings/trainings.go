@@ -3,12 +3,12 @@ package trainings
 import (
 	"errors"
 	"fmt"
-	"sprint5FinalTask/internal/personaldata"
-	"sprint5FinalTask/internal/spentenergy"
 	"strconv"
 	"strings"
 	"time"
-	//"github.com/Yandex-Practicum/tracker/internal/spentenergy"
+
+	"github.com/Yandex-Practicum/tracker/internal/personaldata"
+	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )
 
 type Training struct {
