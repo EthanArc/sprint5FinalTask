@@ -13,33 +13,33 @@ import (
 
 type Training struct {
 	// TODO: добавить поля
-	Steps        int           // Количество шагов
-	TrainingType string        // Тип тренировки
-	Duration     time.Duration // Длительность тренировки
+	Steps        int
+	TrainingType string
+	Duration     time.Duration
 	personaldata.Personal
 }
 
 func (t *Training) Parse(datastring string) (err error) {
 	// TODO: реализовать функцию
-	subData := strings.Split(datastring, ",") // 1. Разделим строку data на слайс строк.
+	subData := strings.Split(datastring, ",") // 1. Devide string to slices
 
-	if len(subData) != 3 { // 2. Проверим, чтобы длина слайса была равна 3 (количество шагов, вид активности, продолжительность).
+	if len(subData) != 3 { // 2. Check that we have 3 slices
 		return errors.New("количество параметров отличатеся от 3")
 	}
 
-	steps, err := strconv.Atoi(subData[0]) // 3. Преобразуем первый элемент слайса в int с обработкой ошибок
+	steps, err := strconv.Atoi(subData[0])
 	if err != nil {
 		return errors.New("ошибка при парсинге количества шагов")
 	}
 
-	timer, err := time.ParseDuration(subData[2]) //4. Преобразование третьей подстроки слайса (длительность тренировки)
+	timer, err := time.ParseDuration(subData[2])
 	if err != nil {
 		return errors.New("ошибка расчета длительности тренировки")
 	}
 
-	activType := subData[1] // Вид активности, полученная при вызове функции
+	activType := subData[1]
 
-	if (timer <= 0) || (steps <= 0) { // Проверяем, что продолжительность больше 0
+	if (timer <= 0) || (steps <= 0) {
 		return errors.New("продолжительность тренировки и количество шагов должны быть больше 0")
 	}
 
@@ -50,13 +50,15 @@ func (t *Training) Parse(datastring string) (err error) {
 	return nil
 }
 
+// It will be to long string without concatanation
+
 func formatTrainingOutput(trainingType string, durationHours, distanceKM, speedAvr, caloriesBurned float64) string {
 
-	FormatedOut := fmt.Sprintf("Тип тренировки: %s\n", trainingType) + fmt.Sprintf("Длительность: %.2f ч.\n", durationHours)
-	FormatedOut += fmt.Sprintf("Дистанция: %.2f км.\n", distanceKM) + fmt.Sprintf("Скорость: %.2f км/ч\n", speedAvr)
-	FormatedOut += fmt.Sprintf("Сожгли калорий: %.2f\n", caloriesBurned)
+	formatedOut := fmt.Sprintf("Тип тренировки: %s\n", trainingType) + fmt.Sprintf("Длительность: %.2f ч.\n", durationHours)
+	formatedOut += fmt.Sprintf("Дистанция: %.2f км.\n", distanceKM) + fmt.Sprintf("Скорость: %.2f км/ч\n", speedAvr)
+	formatedOut += fmt.Sprintf("Сожгли калорий: %.2f\n", caloriesBurned)
 
-	return FormatedOut
+	return formatedOut
 }
 
 func (t Training) ActionInfo() (string, error) {
